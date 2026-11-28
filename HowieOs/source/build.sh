@@ -57,7 +57,7 @@ tar -xzf "$proton" -C root/opt/howieos/compatibilitytools.d
 # Check every requested package through the installed package database.
 chroot root dpkg-query -W lmms ardour hydrogen fluid-soundfont-gm wine64 wine32:i386 steam-installer
 chroot root /bin/bash -c 'command -v lmms; command -v ardour; command -v wine; test -x /usr/games/steam'
-chroot root /usr/bin/env QT_QPA_PLATFORM=offscreen lmms --version
+chroot --userspec=65534:65534 root /usr/bin/env HOME=/tmp QT_QPA_PLATFORM=offscreen lmms --version
 chroot root wine --version
 chroot root neofetch --pipe
 chroot root /usr/bin/env PYTHONPATH=/opt/howieos python3 -c 'from brain import HowieBrain; b=HowieBrain(); assert b.answer("Who is Barry?")["source"] == "barry-the-bear"'

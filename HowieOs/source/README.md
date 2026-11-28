@@ -6,8 +6,8 @@ The project targets a 2012 Intel MacBook Pro and other x86-64 machines.
 
 The extended build adds Howie Studio, powered by LMMS, plus Ardour, Hydrogen,
 instrument sounds, audio effects, Wine, Steam's bootstrap client and Proton GE.
-This music and gaming revision is being assembled and verified. The previously
-built desktop-only prototype does not contain this expanded software bundle.
+Release images are published after automated package and virtual-machine checks.
+Physical MacBook validation is pending.
 
 ## Included software
 
@@ -96,7 +96,8 @@ xorriso. Calamares installs the complete customized filesystem.
 - `assets.zip` contains the wiki snapshot, its images, icons and wallpaper assets
   when the source is published to GitHub.
 - `merge.py` preserves vendor metadata when customizing the live installer layer.
-- `docs/` contains the project page and local browser chat demo.
+- The parent `HowieOs/` directory in the GitHub repository contains the project
+  page and local browser chat demo.
 - `assembly/` contains ISO download assembly helpers.
 
 The source wiki is https://widemouth-howie-universe.obndev.chatgpt.site.
