@@ -26,7 +26,17 @@ jobs:
       - name: Build the music and gaming image
         run: sudo bash HowieOs/source/build.sh /tmp/lubuntu.iso "$PWD/HowieOs-2.0-amd64.iso"
       - name: Boot and check the image
-        run: sudo python3 HowieOs/source/scripts/smoke.py "$PWD/HowieOs-2.0-amd64.iso"
+        run: sudo python3 -u HowieOs/source/scripts/smoke.py "$PWD/HowieOs-2.0-amd64.iso"
+      - name: Preserve boot diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: HowieOs-boot-diagnostics
+          path: |
+            *.smoke.log
+            *.smoke.ppm
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Package the downloads
         run: |
           split -b 1900M -d -a 2 --numeric-suffixes=1 HowieOs-2.0-amd64.iso HowieOs-2.0-amd64.iso.part

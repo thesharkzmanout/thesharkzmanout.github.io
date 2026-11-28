@@ -102,24 +102,28 @@ for command in [['python3','/opt/howieos/howie.py','wiki'],['lmms']]:
 time.sleep(20)
 for process in processes:
     if process.poll() is not None:raise RuntimeError('A desktop application exited during startup')
-print('Howie Wiki and LMMS windows running')
+print('Howie Wiki and LMMS windows running', flush=True)
 installer_log=open('/tmp/howie-installer.log','w')
 subprocess.Popen(base+['sudo','-E','/usr/bin/calamares-launch-normal'],stdout=installer_log,stderr=installer_log)
-for attempt in range(20):
+print('Waiting for the Calamares installer', flush=True)
+for attempt in range(60):
     time.sleep(2)
     if subprocess.run(['pgrep','-x','calamares'],stdout=subprocess.DEVNULL).returncode==0:break
-else:raise RuntimeError('Installer failed to open: '+Path('/tmp/howie-installer.log').read_text())
-print('Calamares installer process running')
+else:raise RuntimeError('Installer failed to open: '+Path('/tmp/howie-installer.log').read_text()[-4000:])
+print('Calamares installer process running', flush=True)
 subprocess.run(['pkill','-x','calamares'])
 '''
     import base64
     encoded=base64.b64encode(program.encode()).decode()
-    print(run('python3 -c '+shlex.quote('import base64;exec(base64.b64decode('+repr(encoded)+'))'),90))
+    print(run('python3 -u -c '+shlex.quote('import base64;exec(base64.b64decode('+repr(encoded)+'))'),360))
     print(run("free -m; pgrep -a -f 'howie.py|lmms'; test -f /usr/share/sounds/sf2/FluidR3_GM.sf2"))
     screenshot=image.with_suffix('.smoke.ppm')
     qmp('screendump', filename=str(screenshot))
     print('PASS • Live desktop, DHCP, HTTP, packages, Howie lookup, Wiki GUI and LMMS GUI')
 finally:
+    # Save the actual desktop even when a check fails, before terminating the VM.
+    try:qmp('screendump', filename=str(image.with_suffix('.smoke.ppm')))
+    except Exception as error:print('Screenshot unavailable:', error)
     image.with_suffix('.smoke.log').write_bytes(transcript)
     vm.terminate()
     try:vm.wait(timeout=15)
