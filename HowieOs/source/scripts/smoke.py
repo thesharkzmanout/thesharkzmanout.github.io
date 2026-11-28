@@ -27,8 +27,10 @@ for suffix in ['in','out']:
     os.mkfifo(work/('serial.'+suffix))
 serial_in = os.open(work/'serial.in', os.O_RDWR | os.O_NONBLOCK)
 serial_out = os.open(work/'serial.out', os.O_RDWR | os.O_NONBLOCK)
+with (work/'test-disk.img').open('wb') as disk: disk.truncate(40*1024**3)
 args = ['qemu-system-x86_64', '-machine', 'q35', '-accel', 'tcg,thread=multi',
         '-cpu', 'IvyBridge,-tsc-deadline', '-smp', '2', '-m', '4096', '-vga', 'std',
+        '-drive', 'file='+str(work/'test-disk.img')+',format=raw,if=virtio',
         '-display', 'none', '-nic', 'user,model=e1000,ipv6=off', '-cdrom', str(image),
         '-kernel', str(work/'vmlinuz'), '-initrd', str(work/'initrd'),
         '-append', 'boot=casper systemd.debug_shell=ttyS0 systemd.mask=serial-getty@ttyS0.service',
@@ -85,7 +87,7 @@ try:
     print(run('uname -m; systemctl is-active NetworkManager sddm; ip -4 -br addr'))
     print(run('curl -fsS --max-time 20 http://10.0.2.2:35411/check'))
     print(run('dpkg-query -W lmms ardour hydrogen fluid-soundfont-gm wine64 wine32:i386 steam-installer'))
-    print(run('wine --version; test -f /opt/howieos/compatibilitytools.d/GE-Proton11-14/compatibilitytool.vdf'))
+    print(run('wine --version; test -f /opt/howieos/compatibilitytools.d/GE-Proton11-14-x86_64/compatibilitytool.vdf'))
     print(run("PYTHONPATH=/opt/howieos python3 -c 'from brain import HowieBrain; b=HowieBrain(); assert b.answer(\"Who is Barry?\")[\"source\"] == \"barry-the-bear\"; print(\"Howie brain OK\")'"))
     # Use the authenticated desktop environment of the normal live-session user.
     program = r'''import os,subprocess,time
@@ -101,6 +103,14 @@ time.sleep(20)
 for process in processes:
     if process.poll() is not None:raise RuntimeError('A desktop application exited during startup')
 print('Howie Wiki and LMMS windows running')
+installer_log=open('/tmp/howie-installer.log','w')
+subprocess.Popen(base+['sudo','-E','/usr/bin/calamares-launch-normal'],stdout=installer_log,stderr=installer_log)
+for attempt in range(20):
+    time.sleep(2)
+    if subprocess.run(['pgrep','-x','calamares'],stdout=subprocess.DEVNULL).returncode==0:break
+else:raise RuntimeError('Installer failed to open: '+Path('/tmp/howie-installer.log').read_text())
+print('Calamares installer process running')
+subprocess.run(['pkill','-x','calamares'])
 '''
     import base64
     encoded=base64.b64encode(program.encode()).decode()

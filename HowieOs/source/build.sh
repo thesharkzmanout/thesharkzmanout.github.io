@@ -53,7 +53,7 @@ curl -fL --retry 3 "https://github.com/GloriousEggroll/proton-ge-custom/releases
 printf '%s  %s\n' 047fe613ad000f6fac0b6795350680edc7dd78790ee1a588bb8ff2705317186acbe43736fc7a8dbf8dabc59ed64d8177a35c5f713d0104d25d40c08b318960de "$proton" | sha512sum -c -
 mkdir -p root/opt/howieos/compatibilitytools.d
 tar -xzf "$proton" -C root/opt/howieos/compatibilitytools.d
-[[ -f root/opt/howieos/compatibilitytools.d/GE-Proton11-14/compatibilitytool.vdf ]]
+[[ -f root/opt/howieos/compatibilitytools.d/GE-Proton11-14-x86_64/compatibilitytool.vdf ]]
 # Check every requested package through the installed package database.
 chroot root dpkg-query -W lmms ardour hydrogen fluid-soundfont-gm wine64 wine32:i386 steam-installer
 chroot root /bin/bash -c 'command -v lmms; command -v ardour; command -v wine; test -x /usr/games/steam'

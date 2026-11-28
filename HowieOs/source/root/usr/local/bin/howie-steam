@@ -2,7 +2,7 @@
 set -eu
 tools="${XDG_DATA_HOME:-$HOME/.local/share}/Steam/compatibilitytools.d"
 mkdir -p "$tools"
-proton=/opt/howieos/compatibilitytools.d/GE-Proton11-14
+proton=/opt/howieos/compatibilitytools.d/GE-Proton11-14-x86_64
 if [ -d "$proton" ] && [ ! -e "$tools/GE-Proton11-14" ]; then
     ln -s "$proton" "$tools/GE-Proton11-14"
 fi
