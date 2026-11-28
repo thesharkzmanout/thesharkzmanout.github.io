@@ -8,7 +8,7 @@
   <title>HowieOs — A whole universe on your desktop</title>
   <link rel="icon" href="assets/howie.png">
   <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <script src="site.js?v=2.0.0-7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -17,7 +17,7 @@
       <a class="brand" href="#"><img src="assets/howie.png" width="34" height="34" alt=""><span>HowieOs</span></a>
       <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false">Menu ☰</button>
       <div class="nav-links" id="nav-links">
-        <a href="#explore">Explore</a><a href="#meet-howie">Meet Howie</a><a href="#specs">Specs</a><a href="#install">Install</a><a class="repository-link" href="source/README.md">Source ↗</a>
+        <a href="#explore">Explore</a><a href="#meet-howie">Meet Howie</a><a href="#specs">Specs</a><a href="#install">Install</a><a class="repository-link" href="https://github.com/thesharkzmanout/thesharkzmanout.github.io/tree/main/HowieOs/source">Source ↗</a>
       </div>
       <a class="button button-small nav-download" href="#downloads">Get HowieOs ↓</a>
     </nav>
@@ -30,11 +30,11 @@
         <h1>Your desktop.<br><span>Howie’s universe.</span></h1>
         <p class="hero-copy">A little silver-era nostalgia, powered by 64-bit Lubuntu.<br class="desktop-break"> Real apps, a whole wiki, and one extremely confident shark.</p>
         <div class="hero-actions"><a class="button button-light" href="#downloads">Get the live ISO ↓</a><a class="hero-secondary" href="#meet-howie">Talk to Howie ↗</a></div>
-        <p class="hero-fine">Studio &amp; Gaming build in progress <span>•</span> 64-bit Lubuntu</p>
+        <p class="hero-fine">Studio &amp; Gaming preview available <span>•</span> 64-bit Lubuntu</p>
         <figure class="hero-screen">
           <div class="screen-edge"><span></span><span></span><span></span><p>HowieOs 2.0 — Nerith Night</p></div>
-          <img src="assets/desktop.png" alt="HowieOs live desktop with a magenta night-sky wallpaper, silver panels and the Howie welcome app" width="1280" height="800" fetchpriority="high">
-          <figcaption>Desktop prototype running on the 64-bit Lubuntu foundation.</figcaption>
+          <img src="assets/desktop.jpg" alt="HowieOs live desktop with a magenta night-sky wallpaper, silver panels and the Howie welcome app" width="1280" height="800" fetchpriority="high">
+          <figcaption>The released HowieOs 2.0 image running in the 4 GB test VM.</figcaption>
         </figure>
       </div>
     </section>
@@ -70,9 +70,9 @@
       <details><summary>Why is the ISO split into parts?</summary><p>The image includes a full Lubuntu system. Each download part fits GitHub’s release-asset limit. Download every part and the assembly kit, then join and checksum-verify the ISO before writing it to USB.</p></details>
       <details><summary>Is this an official Ubuntu release?</summary><p>HowieOs is an independent Lubuntu remix. The underlying package sources, distribution identity and installer retain their upstream names for compatibility. Project modifications are published with the source.</p></details>
     </div></section>
-    <section class="download-section" id="downloads"><div class="wrap"><img class="download-shark" src="assets/howie.png" width="78" height="78" alt=""><p class="eyebrow">HOWIEOS 2.0 — NERITH NIGHT</p><h2>Give Howie a home.</h2><p>A full 64-bit Lubuntu live image, with the Howieverse included.</p><div class="download-actions" id="release-actions"><a class="button button-light" id="release-link" href="source/README.md">Build and source information ↗</a></div><p class="release-status" id="release-status">Preparing the tested release downloads.</p><div class="download-meta"><span>64-bit x86</span><span>BIOS + UEFI</span><span>Live + installable</span></div></div></section>
+    <section class="download-section" id="downloads"><div class="wrap"><img class="download-shark" src="assets/howie.png" width="78" height="78" alt=""><p class="eyebrow">HOWIEOS 2.0 — NERITH NIGHT</p><h2>Give Howie a home.</h2><p>A full 64-bit Lubuntu live image, with the Howieverse included.</p><div class="download-actions" id="release-actions"><a class="button button-light" id="release-link" href="https://github.com/thesharkzmanout/thesharkzmanout.github.io/releases/tag/howieos-v2.0.0-7">Release downloads on GitHub ↗</a></div><p class="release-status" id="release-status">Download all three ISO parts and the assembly kit. Source and checksums are included in the release.</p><div class="download-meta"><span>64-bit x86</span><span>BIOS + UEFI</span><span>Live + installable</span></div></div></section>
   </main>
-  <footer class="footer wrap"><a class="brand" href="#"><img src="assets/howie.png" width="28" height="28" alt="">HowieOs</a><p>Built for dev. One shark. Infinite lore.</p><div><a class="repository-link" href="source/README.md">GitHub</a><a href="guide.html">Guide</a><a href="credits.html">Credits</a></div></footer>
+  <footer class="footer wrap"><a class="brand" href="#"><img src="assets/howie.png" width="28" height="28" alt="">HowieOs</a><p>Built for dev. One shark. Infinite lore.</p><div><a class="repository-link" href="https://github.com/thesharkzmanout/thesharkzmanout.github.io/tree/main/HowieOs/source">GitHub</a><a href="guide.html">Guide</a><a href="credits.html">Credits</a></div></footer>
   <dialog id="article-dialog" class="article-dialog" aria-labelledby="article-title"><button class="dialog-close" type="button" aria-label="Close article">×</button><p class="eyebrow purple">FROM THE HOWIE WIKI SNAPSHOT</p><h2 id="article-title"></h2><div id="article-body"></div></dialog>
 </body>
 </html>

@@ -1,1 +1,32 @@
-{"published":false,"repository":"thesharkzmanout/thesharkzmanout.github.io","tag":"howieos-v2.0.0"}
+{
+  "published": true,
+  "repository": "thesharkzmanout/thesharkzmanout.github.io",
+  "tag": "howieos-v2.0.0-7",
+  "isoBytes": 3994222592,
+  "files": [
+    {
+      "name": "ISO part 1 of 3",
+      "file": "HowieOs-2.0-amd64.iso.part01"
+    },
+    {
+      "name": "ISO part 2 of 3",
+      "file": "HowieOs-2.0-amd64.iso.part02"
+    },
+    {
+      "name": "ISO part 3 of 3",
+      "file": "HowieOs-2.0-amd64.iso.part03"
+    },
+    {
+      "name": "Assembly kit",
+      "file": "HowieOs-2.0-assembly-kit.zip"
+    },
+    {
+      "name": "Source code",
+      "file": "HowieOs-2.0-source.zip"
+    },
+    {
+      "name": "SHA-256 checksums",
+      "file": "SHA256SUMS"
+    }
+  ]
+}

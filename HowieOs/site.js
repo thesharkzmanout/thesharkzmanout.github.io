@@ -147,7 +147,10 @@ fetch('assets/wiki-data.json').then(response => {
   query('#chat-input').disabled = true;
 });
 
-fetch('release.json').then(response => response.json()).then(release => {
+fetch('release.json', {cache: 'no-store'}).then(response => {
+  if (!response.ok) throw new Error('Release information unavailable');
+  return response.json();
+}).then(release => {
   if (release.repository) {
     const repo = 'https://github.com/' + release.repository;
     for (const link of document.querySelectorAll('.repository-link')) link.href = repo + '/tree/main/HowieOs/source';
@@ -163,5 +166,7 @@ fetch('release.json').then(response => response.json()).then(release => {
     link.textContent = name + ' ↓';
     assets.append(link);
   }
-  query('#release-status').textContent = 'Download every ISO part and the assembly kit. The kit joins and verifies your ISO.';
+  const size = Number(release.isoBytes);
+  const sizeText = Number.isFinite(size) && size > 0 ? `${(size / 1024 ** 3).toFixed(2)} GiB ISO. ` : '';
+  query('#release-status').textContent = sizeText + 'Download every ISO part and the assembly kit. The kit joins and verifies your ISO.';
 }).catch(() => {});

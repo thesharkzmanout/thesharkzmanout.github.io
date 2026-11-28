@@ -47,10 +47,14 @@ Individual Windows applications and games require their own compatibility testin
 | Firmware | BIOS or x86-64 UEFI | UEFI on an Intel Mac |
 
 These are project targets. Validation on the user's physical MacBook is pending.
-The first desktop revision booted to UEFI and obtained a DHCP lease through
-NetworkManager in QEMU with an Ivy Bridge CPU, two cores and 4 GB RAM. An HTTP
-request to a local test endpoint succeeded. Public DNS access in that sandbox was
-unavailable. Detailed validation of the extended image is recorded with the build.
+The released image passed a QEMU live-session check with an Ivy Bridge CPU, two
+cores and 4 GB RAM. Checks covered the desktop processes, NetworkManager, DHCP,
+an HTTP request, package versions, offline Howie lookup, Wiki and LMMS startup,
+and the Calamares installer process. The published parts were also downloaded,
+joined with the assembly kit and checked against the release SHA-256 sums.
+The first desktop revision also booted through UEFI. A complete disk installation,
+physical MacBook devices, audio recording and individual games still need testing.
+The release includes the package manifest and VM transcript for review.
 
 ## Boot and install
 
