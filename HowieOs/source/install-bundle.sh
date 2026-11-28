@@ -4,18 +4,7 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 # Use the distribution's signed repositories for native software and 32-bit Windows/Steam support.
 # The original image has an installer-only CD source. Builds use signed online mirrors.
-python3 - <<'PYTHON'
-from pathlib import Path
-paths=[Path('/etc/apt/sources.list')]+list(Path('/etc/apt/sources.list.d').glob('*.list'))+list(Path('/etc/apt/sources.list.d').glob('*.sources'))
-for path in paths:
-    if not path.exists(): continue
-    text=path.read_text()
-    if path.suffix == '.sources':
-        text='\n\n'.join(block for block in text.split('\n\n') if 'file:/cdrom' not in block and 'cdrom:' not in block)
-    else:
-        text='\n'.join(line for line in text.splitlines() if 'file:/cdrom' not in line and 'cdrom:' not in line)
-    path.write_text(text+'\n')
-PYTHON
+rm -f /etc/apt/sources.list.d/cdrom.sources
 dpkg --add-architecture i386
 apt-get update
 apt-get install -y --no-install-recommends \
