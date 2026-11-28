@@ -40,3 +40,30 @@ Broadcom BCM4331 Wi-Fi requires b43 firmware that is fetched by Ubuntu's
 firmware-b43-installer package. Use an Ethernet connection or USB tethering for
 that installation. The remix includes the kernel driver and a Network Check
 launcher to identify the device and display the command.
+
+## Studio and compatibility bundle
+
+The extended image installs Ubuntu packages for LMMS, Ardour, Hydrogen,
+FluidR3 General MIDI sounds, Calf, LSP and x42 plugins, Wine, Winetricks,
+Falkon, LibreOffice, VLC and Fastfetch. Their individual copyright and license
+files are included in /usr/share/doc. Ubuntu package source versions are recorded
+in the image's package manifest. Packaged samples and sounds retain their upstream
+licenses.
+
+- LMMS — https://lmms.io/ and https://github.com/LMMS/lmms
+- Ardour — https://ardour.org/
+- Hydrogen — https://hydrogen-music.org/
+- Wine — https://www.winehq.org/
+- Fastfetch — https://github.com/fastfetch-cli/fastfetch
+- Steam installer package — https://packages.ubuntu.com/resolute/steam-installer
+- Steam client — https://store.steampowered.com/about/
+- GE-Proton11-14 — https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton11-14
+
+The Steam component is Ubuntu's bootstrap installer. The proprietary client is
+downloaded and updated by Steam at first launch. Steam's own terms and account
+requirements apply. Proton GE is redistributed with its original license and
+source references in /opt/howieos/compatibilitytools.d. It is a community Proton
+build. Wine and Proton do not guarantee compatibility with individual applications.
+
+The Howie Unicode logo and launcher integrations are original project code/art.
+The neofetch command uses Fastfetch with a custom configuration and text logo.

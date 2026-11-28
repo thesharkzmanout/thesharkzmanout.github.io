@@ -55,7 +55,7 @@
 <theme>
   <!--  Lubuntu specific : Theme = Lubuntu and font = Ubuntu
   -->
-  <name>Lubuntu Arc</name>
+  <name>HowieGlass</name>
   <titleLayout>CIML</titleLayout>
   <!--
     available characters are NDSLIMC, each can occur at most once.
