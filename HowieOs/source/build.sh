@@ -61,6 +61,17 @@ chroot --userspec=65534:65534 root /usr/bin/env HOME=/tmp QT_QPA_PLATFORM=offscr
 chroot root wine --version
 chroot root neofetch --pipe
 chroot root /usr/bin/env PYTHONPATH=/opt/howieos python3 -c 'from brain import HowieBrain; b=HowieBrain(); assert b.answer("Who is Barry?")["source"] == "barry-the-bear"'
+# The vendor installer lives in the live layer. Verify its runtime dependencies
+# against our customized base before spending time on compression and VM startup.
+unsquashfs -cat minimal.standard.live.squashfs usr/bin/calamares > root/tmp/howie-calamares-check
+chmod 755 root/tmp/howie-calamares-check
+installer_libraries=$(chroot root ldd /tmp/howie-calamares-check)
+if [[ "$installer_libraries" == *'not found'* ]]; then
+    printf '%s\n' "$installer_libraries" >&2
+    exit 1
+fi
+rm root/tmp/howie-calamares-check
+echo 'Calamares runtime libraries resolved.'
 cp root/opt/howieos/package-manifest.txt "$out.packages.txt"
 chroot root dpkg-query -W -f='${Package}\t${Version}\n' > minimal.manifest
 for target in dev/pts dev proc sys; do umount "$build/root/$target"; done

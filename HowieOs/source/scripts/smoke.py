@@ -104,11 +104,12 @@ for process in processes:
     if process.poll() is not None:raise RuntimeError('A desktop application exited during startup')
 print('Howie Wiki and LMMS windows running', flush=True)
 installer_log=open('/tmp/howie-installer.log','w')
-subprocess.Popen(base+['sudo','-E','/usr/bin/calamares-launch-normal'],stdout=installer_log,stderr=installer_log)
+installer=subprocess.Popen(base+['sudo','-E','/usr/bin/calamares-launch-normal'],stdout=installer_log,stderr=installer_log)
 print('Waiting for the Calamares installer', flush=True)
 for attempt in range(60):
     time.sleep(2)
     if subprocess.run(['pgrep','-x','calamares'],stdout=subprocess.DEVNULL).returncode==0:break
+    if installer.poll() is not None:raise RuntimeError('Installer exited: '+Path('/tmp/howie-installer.log').read_text()[-4000:])
 else:raise RuntimeError('Installer failed to open: '+Path('/tmp/howie-installer.log').read_text()[-4000:])
 print('Calamares installer process running', flush=True)
 subprocess.run(['pkill','-x','calamares'])
