@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Credits and licenses</title><link rel="stylesheet" href="style.css"></head><body><header class="site-header"><nav class="nav wrap"><a class="brand" href="index.html">← HowieOs</a></nav></header><main class="wrap prose-page"><h1>Components and credits</h1>
+<p>HowieOs 2.0 is an independent remix of the official Lubuntu 26.04.1 LTS amd64
+installation image. The upstream Ubuntu package database, repository definitions,
+licenses, and copyright notices are included. Ubuntu and Lubuntu marks belong to
+their respective owners. The underlying system and installer identify the upstream
+distribution so its tools can follow the correct update path.</p>
+<p>Original Howie application and build code uses the MIT license in LICENSE.
+The offline wiki text, pictures, names, music metadata, and artwork retain their
+original rights. The Howie Wiki source is
+<a href="https://widemouth-howie-universe.obndev.chatgpt.site">https://widemouth-howie-universe.obndev.chatgpt.site</a> and the included snapshot is
+version 10, dated November 28, 2026. The two new desktop photos were generated for
+this project. They are stored as nerith-night.jpg and howie-workstation.jpg.</p>
+<h2>Upstream software</h2>
+<ul>
+<li>Lubuntu downloads and source information — <a href="https://lubuntu.me/downloads/">https://lubuntu.me/downloads/</a></li>
+<li>Official image and package manifests — <a href="https://cdimage.ubuntu.com/lubuntu/releases/26.04/release/">https://cdimage.ubuntu.com/lubuntu/releases/26.04/release/</a></li>
+<li>Ubuntu source archive — <a href="https://archive.ubuntu.com/ubuntu/">https://archive.ubuntu.com/ubuntu/</a></li>
+<li>Ubuntu package source lookup — <a href="https://launchpad.net/ubuntu">https://launchpad.net/ubuntu</a></li>
+<li>Linux kernel — <a href="https://kernel.org/">https://kernel.org/</a> — GPL-2.0-only with syscall exception</li>
+<li>LXQt — <a href="https://lxqt-project.org/">https://lxqt-project.org/</a> — component-specific GPL/LGPL licenses</li>
+<li>Openbox — <a href="http://openbox.org/">http://openbox.org/</a> — GPL-2.0-or-later</li>
+<li>GTK and PyGObject — <a href="https://www.gtk.org/">https://www.gtk.org/</a> and <a href="https://pygobject.gnome.org/">https://pygobject.gnome.org/</a> — LGPL</li>
+<li>Python — <a href="https://www.python.org/">https://www.python.org/</a> — PSF license</li>
+<li>Calamares — <a href="https://calamares.io/">https://calamares.io/</a> — GPL-3.0-or-later</li>
+<li>NetworkManager — <a href="https://networkmanager.dev/">https://networkmanager.dev/</a> — GPL-2.0-or-later</li>
+<li>Firmware — package-specific licenses in /usr/share/doc and /usr/lib/firmware</li>
+</ul>
+<p>The original image manifests are in /cdrom/casper, with the exact installed
+package records in /var/lib/dpkg. Inspect /usr/share/doc/&lt;package&gt;/copyright for
+individual licenses. Source for installed Ubuntu packages can be obtained from
+the matching Ubuntu source package in Launchpad or with apt source after enabling
+source repositories. Build scripts in this repository contain all Howie-specific
+modifications. Source archives contain these modifications and the wiki snapshot.
+They do not duplicate the upstream multi-gigabyte distribution source archive.</p>
+<p>Broadcom BCM4331 Wi-Fi requires b43 firmware that is fetched by Ubuntu's
+firmware-b43-installer package. Use an Ethernet connection or USB tethering for
+that installation. The remix includes the kernel driver and a Network Check
+launcher to identify the device and display the command.</p>
+<h2>Studio and compatibility bundle</h2>
+<p>The extended image installs Ubuntu packages for LMMS, Ardour, Hydrogen,
+FluidR3 General MIDI sounds, Calf, LSP and x42 plugins, Wine, Winetricks,
+Falkon, LibreOffice, VLC and Fastfetch. Their individual copyright and license
+files are included in /usr/share/doc. Ubuntu package source versions are recorded
+in the image's package manifest. Packaged samples and sounds retain their upstream
+licenses.</p>
+<ul>
+<li>LMMS — <a href="https://lmms.io/">https://lmms.io/</a> and <a href="https://github.com/LMMS/lmms">https://github.com/LMMS/lmms</a></li>
+<li>Ardour — <a href="https://ardour.org/">https://ardour.org/</a></li>
+<li>Hydrogen — <a href="https://hydrogen-music.org/">https://hydrogen-music.org/</a></li>
+<li>Wine — <a href="https://www.winehq.org/">https://www.winehq.org/</a></li>
+<li>Fastfetch — <a href="https://github.com/fastfetch-cli/fastfetch">https://github.com/fastfetch-cli/fastfetch</a></li>
+<li>Steam installer package — <a href="https://packages.ubuntu.com/resolute/steam-installer">https://packages.ubuntu.com/resolute/steam-installer</a></li>
+<li>Steam client — <a href="https://store.steampowered.com/about/">https://store.steampowered.com/about/</a></li>
+<li>GE-Proton11-14 — <a href="https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton11-14">https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton11-14</a></li>
+</ul>
+<p>The Steam component is Ubuntu's bootstrap installer. The proprietary client is
+downloaded and updated by Steam at first launch. Steam's own terms and account
+requirements apply. Proton GE is redistributed with its original license and
+source references in /opt/howieos/compatibilitytools.d. It is a community Proton
+build. Wine and Proton do not guarantee compatibility with individual applications.</p>
+<p>The Howie Unicode logo and launcher integrations are original project code/art.
+The neofetch command uses Fastfetch with a custom configuration and text logo.</p>
+</main><footer class="footer wrap"><a href="index.html">Back to HowieOs</a></footer></body></html>

@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HowieOs guide</title><link rel="stylesheet" href="style.css"></head><body><header class="site-header"><nav class="nav wrap"><a class="brand" href="index.html">← HowieOs</a></nav></header><main class="wrap prose-page"><h1>HowieOs installation and first use</h1>
+<p>HowieOs 2.0 is a 64-bit Lubuntu remix with music tools and Windows compatibility
+software. It is a new project with physical MacBook validation still pending.</p>
+<h2>Downloads</h2>
+<p>Download every ISO part and the assembly kit for the same release. Extract the
+assembly kit beside the parts. On macOS or Linux, open a terminal in that folder
+and run <code>bash Assemble.command</code>. On Windows, use <code>Assemble.ps1</code> in PowerShell.
+The script joins parts in numerical order and verifies SHA-256 against the release
+checksums. Keep at least twice the ISO's size free while joining it.</p>
+<p>A complete <code>.iso</code> file is what the USB writer needs. Keep the release checksum
+file with it. Use an image-writing utility to write the ISO to a 16 GB or larger
+USB stick. Writing the image replaces the USB stick's contents.</p>
+<h2>Intel MacBook Pro</h2>
+<ol>
+<li>Connect the boot USB and an Ethernet cable if available.</li>
+<li>Turn on the Mac while holding Option. Choose EFI Boot.</li>
+<li>Start the live desktop. If graphics fail, retry the safe-graphics menu entry.</li>
+<li>Check the keyboard, trackpad, display, sound, network, brightness and suspend.</li>
+<li>Open Install from the welcome app or desktop. Choose Normal Installation.</li>
+<li>Pick the target disk layout and create your account. Review the final changes.</li>
+<li>After installation, restart and remove the USB when requested.</li>
+<li>Install the available Ubuntu updates through the package manager.</li>
+</ol>
+<p>An erase option removes data from the selected disk. Back up the existing disk
+before installation. The installer also offers other layouts depending on what
+it detects. Review its actual partition summary on the machine.</p>
+<h2>Networking</h2>
+<p>Use the network icon in the top panel to select a connection. Howie Network Check
+shows detected Ethernet and wireless adapters, their active drivers and radio
+blocking state.</p>
+<p>If the Mac's Wi-Fi card is Broadcom BCM4331, connect Ethernet or USB tethering,
+then run the following from a terminal on the installed system.</p>
+<pre><code class="language-sh">sudo apt update
+sudo apt install firmware-b43-installer
+sudo reboot
+</code></pre>
+<p>The package downloads the device firmware. Other MacBook variants can have different
+wireless cards. Use the diagnostic output to identify yours before changing drivers.</p>
+<h2>Howie Studio and recording</h2>
+<p>Open Howie Studio (LMMS) from the dock or menu. Its instrument sidebar provides
+synthesizers, sample players and SF2 Player. Use the Beat/Bassline Editor for drums,
+the Piano Roll for notes and chords, the Song Editor for arrangement, and the FX
+Mixer for levels and effects. Save projects in <code>Music/Howie Studio</code> or another folder.</p>
+<p>For piano, strings and other sampled instruments, add SF2 Player and choose the
+installed FluidR3 General MIDI SoundFont from <code>/usr/share/sounds/sf2</code>. Select the
+instrument patch inside SF2 Player. LMMS's packaged samples and Hydrogen's bundled
+library supply drum sounds.</p>
+<p>Use Ardour for microphone/instrument recording and waveform editing. The included
+Calf, LSP and x42 LV2 plugins appear in compatible hosts such as Ardour. Pick the
+correct audio device in each application. Start with a 512-sample or 1024-sample
+buffer on the 4 GB MacBook and lower it if playback and recording stay clean.</p>
+<h2>Steam, Proton and Wine</h2>
+<p>Open Steam + Proton GE. The first launch downloads or updates Steam's client.
+Sign in with your Steam account. Download a game, open its Properties, then
+Compatibility, and select GE-Proton11-14 when a Windows title needs it. Steam may
+also download the corresponding Linux runtime.</p>
+<p>GE-Proton is a community build of Proton. Valve's Proton versions are also
+available through Steam. They can be selected per game.</p>
+<p>Older MacBook GPUs may lack the Vulkan features required by newer translation
+paths. For a compatible older game, the following per-game launch option selects
+Wine's OpenGL renderer. Performance and compatibility vary by title and GPU.</p>
+<pre><code class="language-text">PROTON_USE_WINED3D=1 %command%
+</code></pre>
+<p>Wine handles Windows applications outside Steam. Run <code>winecfg</code> to create and
+configure your Wine environment, or use <code>wine /path/to/program.exe</code> for a program.
+Application installers and plugins have their own licenses. Compatibility testing
+of individual games and commercial Windows audio plugins is still needed.</p>
+<h2>Wiki, chat and files</h2>
+<p>Howie Wiki and Howie AI use the bundled November 28, 2026 snapshot. The wiki reader
+searches page titles and includes the house blogs and music catalogue. The chatterbot
+uses keyword lookup and ELIZA-style rules. Its lore replies identify a source page.</p>
+<p>Live-session changes disappear on reboot unless you deliberately set up persistence.
+Files saved after installing to the hard disk persist normally. Audio projects and
+game downloads can be large, so leave disk space available for them and system updates.</p>
+<h2>Upstream information</h2>
+<ul>
+<li>Lubuntu downloads and support dates — <a href="https://lubuntu.me/downloads/">https://lubuntu.me/downloads/</a></li>
+<li>Lubuntu manual — <a href="https://manual.lubuntu.me/">https://manual.lubuntu.me/</a></li>
+<li>LMMS manual — <a href="https://docs.lmms.io/user-manual/">https://docs.lmms.io/user-manual/</a></li>
+<li>Ardour manual — <a href="https://manual.ardour.org/">https://manual.ardour.org/</a></li>
+<li>Proton GE source and installation notes — <a href="https://github.com/GloriousEggroll/proton-ge-custom">https://github.com/GloriousEggroll/proton-ge-custom</a></li>
+<li>Ubuntu MacBook networking notes — <a href="https://help.ubuntu.com/community/MacBookPro9-2/Utopic">https://help.ubuntu.com/community/MacBookPro9-2/Utopic</a></li>
+</ul>
+</main><footer class="footer wrap"><a href="index.html">Back to HowieOs</a></footer></body></html>

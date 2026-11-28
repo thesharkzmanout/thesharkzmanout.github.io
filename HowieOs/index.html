@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="HowieOs 2.0 is a 64-bit Lubuntu remix with a silver desktop, an offline Howie Wiki, and a tiny ELIZA-style shark chatbot.">
+  <meta name="theme-color" content="#20102f">
+  <title>HowieOs — A whole universe on your desktop</title>
+  <link rel="icon" href="assets/howie.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#"><img src="assets/howie.png" width="34" height="34" alt=""><span>HowieOs</span></a>
+      <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false">Menu ☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#explore">Explore</a><a href="#meet-howie">Meet Howie</a><a href="#specs">Specs</a><a href="#install">Install</a><a class="repository-link" href="source/README.md">Source ↗</a>
+      </div>
+      <a class="button button-small nav-download" href="#downloads">Get HowieOs ↓</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <div class="eyebrow hero-eyebrow"><span class="status-dot"></span> HOWIEOS 2.0 <span class="eyebrow-divider">/</span> NERITH NIGHT</div>
+        <h1>Your desktop.<br><span>Howie’s universe.</span></h1>
+        <p class="hero-copy">A little silver-era nostalgia, powered by 64-bit Lubuntu.<br class="desktop-break"> Real apps, a whole wiki, and one extremely confident shark.</p>
+        <div class="hero-actions"><a class="button button-light" href="#downloads">Get the live ISO ↓</a><a class="hero-secondary" href="#meet-howie">Talk to Howie ↗</a></div>
+        <p class="hero-fine">Studio &amp; Gaming build in progress <span>•</span> 64-bit Lubuntu</p>
+        <figure class="hero-screen">
+          <div class="screen-edge"><span></span><span></span><span></span><p>HowieOs 2.0 — Nerith Night</p></div>
+          <img src="assets/desktop.png" alt="HowieOs live desktop with a magenta night-sky wallpaper, silver panels and the Howie welcome app" width="1280" height="800" fetchpriority="high">
+          <figcaption>Desktop prototype running on the 64-bit Lubuntu foundation.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="stats wrap" aria-label="At a glance">
+      <div><strong>64<span>bit</span></strong><p>Intel & AMD x86-64</p></div>
+      <div><strong>4<span>GB</span></strong><p>Memory target</p></div>
+      <div><strong>26.04<span>LTS</span></strong><p>The Lubuntu base</p></div>
+      <div><strong>195<span>pages</span></strong><p>The offline archive</p></div>
+    </div>
+    <section class="section wrap" id="explore">
+      <div class="section-intro"><div><p class="eyebrow purple">WELCOME TO NERITH NIGHT</p><h2>A familiar desktop.<br>A resident shark.</h2></div><p>Native LXQt panels and Openbox windows keep the interface light. The build uses Lubuntu’s minimal foundation with a native application bundle. Ubuntu’s generic kernel, Mesa graphics stack, NetworkManager and software repositories handle the system underneath.</p></div>
+      <div class="feature-grid">
+        <article class="feature feature-wiki"><span class="feature-symbol" aria-hidden="true">W</span><p class="eyebrow">THE OFFLINE ARCHIVE</p><h3>Everything you need<br>to overthink a shark.</h3><p>43 lore articles, 120 house blogs and 32 music release entries from the Howie Wiki. Read the snapshot, search its titles, and investigate Barry from a native GTK reader.</p><div class="mini-tags"><span>Characters</span><span>Cosmic history</span><span>House blogs</span><span>Music</span></div><a class="text-link" href="https://widemouth-howie-universe.obndev.chatgpt.site">Visit the original Wiki ↗</a></article>
+        <article class="feature feature-chat"><img src="assets/howie.png" width="66" height="66" alt=""><p class="eyebrow">A VERY SMALL BRAIN</p><h3>HEEEEEY.<br>Your OS can talk.</h3><p>Howie finds wiki passages using keywords and responds to personal statements with ELIZA-style rules. Everything runs locally. Source articles appear alongside lore answers.</p><div class="chat-example"><span>YOU</span><p>Who is Barry?</p><span>HOWIE</span><p>Opening the extremely official bear paperwork.</p></div><a class="text-link" href="#meet-howie">Try Howie here ↗</a></article>
+      </div>
+      <div class="feature-grid" style="margin-top:24px">
+        <article class="feature feature-wiki"><p class="eyebrow">MAKE SOMETHING LOUD</p><h3>Howie Studio.<br>Powered by LMMS.</h3><p>Drums, piano rolls, synthesizers, arrangement and mixing. The music bundle adds a General MIDI SoundFont, Hydrogen drum tools, Ardour recording and editing, plus Calf, LSP and x42 effects.</p><a class="text-link" href="guide.html">Open the studio guide ↗</a></article>
+        <article class="feature feature-chat"><p class="eyebrow">WINDOWS COMPATIBILITY</p><h3>Wine, Steam<br>and Proton GE.</h3><p>Wine handles compatible Windows applications. The Steam launcher registers the bundled Proton GE tool for Windows games. Steam completes its client and runtime downloads on first use, then you sign in with your own account.</p><p>Game results depend on the title and GPU. The guide includes an OpenGL fallback for older graphics.</p></article>
+      </div>
+      <div class="app-strip"><p>THE EVERYDAY BASICS</p><div><span>Falkon</span><span>LMMS</span><span>Ardour</span><span>Hydrogen</span><span>Wine</span><span>Steam + Proton GE</span><span>LibreOffice</span><span>VLC</span><span>Files</span><span>FeatherPad</span><span>Terminal</span><span>Discover</span><span>Graphical installer</span></div></div>
+    </section>
+    <section class="section wrap demo-section" id="meet-howie">
+      <div class="demo-copy"><p class="eyebrow purple">MEET YOUR RESIDENT SHARK</p><h2>Big personality.<br>Very literal programming.</h2><p>This browser demo uses the bundled lore and simple conversation rules. The OS includes a native version of the same idea. Howie is a fictional chatterbot with keyword lookup.</p><div class="sample-questions"><button type="button" data-question="Who is Barry?">Who is Barry? ↗</button><button type="button" data-question="Why did Howie rebuild Nerith?">Why rebuild Nerith? ↗</button><button type="button" data-question="I feel nervous">I feel nervous ↗</button></div><p class="demo-privacy">Runs locally in your browser. Chat history stays in this page.</p></div>
+      <div class="demo-window"><div class="demo-titlebar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><span>Howie — the extremely local edition</span></div><div class="demo-profile"><img src="assets/howie.png" alt="" width="48" height="48"><div><strong>HEEEEEY. It’s Howie.</strong><span>Wiki lookup + ELIZA-style replies</span></div><span class="offline-badge">LOCAL</span></div><div id="chat-log" class="chat-log" role="log" aria-live="polite"><div class="message howie-message"><span>HOWIE</span><p>HEEEEEY! Ask me about Barry, Nerith, or the Big Bang. I brought the archive.</p></div></div><form id="chat-form" class="chat-form"><label class="sr-only" for="chat-input">Message Howie</label><input id="chat-input" maxlength="400" autocomplete="off" placeholder="Say something to Howie…" required><button type="submit" aria-label="Send message">↑</button></form><p class="demo-foot" id="demo-status">Loading the local wiki…</p></div>
+    </section>
+    <section class="specs-section" id="specs"><div class="wrap specs-layout"><div><p class="eyebrow purple">MADE WITH OLDER INTEL MACS IN MIND</p><h2>Room for one more<br>operating system.</h2><p>The target includes a 2012 MacBook Pro with 4 GB of RAM. Actual MacBook hardware testing is still pending. The native panels avoid desktop animations and the graphics driver is selected automatically.</p><div class="verified"><span aria-hidden="true">✓</span><div><strong>Ubuntu packages and updates</strong><p>Lubuntu 26.04 LTS has upstream support through April 2029.</p></div></div></div><div class="specs-card"><table><caption class="sr-only">Project minimum and recommended specifications</caption><thead><tr><th>Component</th><th>Minimum target</th><th>Recommended</th></tr></thead><tbody><tr><th>Processor</th><td>Dual-core x86-64</td><td>Intel Core i5 or similar</td></tr><tr><th>RAM</th><td>4 GB</td><td>8 GB+</td></tr><tr><th>Disk space</th><td>40 GB available</td><td>80 GB+ on an SSD</td></tr><tr><th>Display</th><td>1024 × 768</td><td>1280 × 800+</td></tr><tr><th>USB stick</th><td>16 GB</td><td>USB 3 if supported</td></tr></tbody></table><p class="specs-note">Intel/AMD 64-bit PCs with BIOS or UEFI. Apple Silicon requires x86 emulation. Requirements are project targets, with hardware compatibility dependent on the particular device.</p></div></div></section>
+    <section class="section wrap" id="install"><div class="section-intro"><div><p class="eyebrow purple">FIRST A LIVE SESSION</p><h2>Try the desktop.<br>Then give Howie a home.</h2></div><p>The Calamares installer provides the normal Lubuntu disk, account and bootloader setup. Review its disk-change summary before installing.</p></div><div class="install-steps"><article><h3>Write and boot the ISO.</h3><p>Download and assemble every ISO part. Flash the resulting ISO to a USB stick. On an Intel Mac, hold Option at startup and choose EFI Boot.</p><div class="step-note">Test keyboard, graphics and networking first.</div></article><article><h3>Run the installer.</h3><p>Open Install from the live desktop. Choose Normal Installation for the everyday app set. Back up the target disk before selecting an erase option.</p><div class="step-note">The installer shows the planned changes.</div></article><article><h3>Update and settle in.</h3><p>Restart without the USB. Install the available updates, then open Howie Wiki or Howie AI from the menu or dock.</p><div class="step-note">Wiki and chat work offline.</div></article></div><a class="text-link" href="guide.html">Read the full guide ↗</a><p>Open a terminal and type <code>neofetch</code> for a Unicode Howie shark alongside your system specs. HEEEEEEY.</p></section>
+    <section class="faq-section wrap"><div><p class="eyebrow purple">BEFORE YOU BOOT</p><h2>A few things<br>to know.</h2></div><div class="faq">
+      <details><summary>Will networking work on a 2012 MacBook?</summary><p>The base includes NetworkManager, Ethernet drivers and the regular firmware collection. Many 2012 MacBooks use Broadcom BCM4331 Wi-Fi, which needs the firmware-b43-installer package. Connect Ethernet or USB tethering, then run the command in the guide. Howie Network Check identifies your installed card.</p></details>
+      <details><summary>Can I use it every day?</summary><p>It includes native everyday apps, a package manager and the Lubuntu update path. HowieOs is a new custom remix with virtual-machine testing and pending physical MacBook validation. Test your Wi-Fi, sound, brightness, suspend and graphics in a live session before committing your daily machine.</p></details>
+      <details><summary>What happened to 32-bit?</summary><p>Version 2.0 targets x86-64 at dev’s request, for the 2012 MacBook Pro and current Ubuntu software support.</p></details>
+      <details><summary>How current is the wiki?</summary><p>The bundled snapshot is version 10, dated November 28, 2026. It contains 43 articles, 120 blog posts and 32 music release records. Audio is available through its original services.</p></details>
+      <details><summary>Why is the ISO split into parts?</summary><p>The image includes a full Lubuntu system. Each download part fits GitHub’s release-asset limit. Download every part and the assembly kit, then join and checksum-verify the ISO before writing it to USB.</p></details>
+      <details><summary>Is this an official Ubuntu release?</summary><p>HowieOs is an independent Lubuntu remix. The underlying package sources, distribution identity and installer retain their upstream names for compatibility. Project modifications are published with the source.</p></details>
+    </div></section>
+    <section class="download-section" id="downloads"><div class="wrap"><img class="download-shark" src="assets/howie.png" width="78" height="78" alt=""><p class="eyebrow">HOWIEOS 2.0 — NERITH NIGHT</p><h2>Give Howie a home.</h2><p>A full 64-bit Lubuntu live image, with the Howieverse included.</p><div class="download-actions" id="release-actions"><a class="button button-light" id="release-link" href="source/README.md">Build and source information ↗</a></div><p class="release-status" id="release-status">Preparing the tested release downloads.</p><div class="download-meta"><span>64-bit x86</span><span>BIOS + UEFI</span><span>Live + installable</span></div></div></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#"><img src="assets/howie.png" width="28" height="28" alt="">HowieOs</a><p>Built for dev. One shark. Infinite lore.</p><div><a class="repository-link" href="source/README.md">GitHub</a><a href="guide.html">Guide</a><a href="credits.html">Credits</a></div></footer>
+  <dialog id="article-dialog" class="article-dialog" aria-labelledby="article-title"><button class="dialog-close" type="button" aria-label="Close article">×</button><p class="eyebrow purple">FROM THE HOWIE WIKI SNAPSHOT</p><h2 id="article-title"></h2><div id="article-body"></div></dialog>
+</body>
+</html>
