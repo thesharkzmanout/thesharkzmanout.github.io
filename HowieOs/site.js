@@ -52,18 +52,20 @@ function answer(question) {
     const entry = entries.find(item => item.id === aliases[name] || item.title.toLowerCase() === name);
     if (entry) return {text: plain(entry.summary), entry};
   }
-  const tokens = words(question);
+  const tokens = [...new Set(words(question))];
   let best;
   let bestScore = 0;
   for (const passage of passages) {
     const body = new Set(words(passage.text));
     const title = new Set(words(passage.entry.title));
     const heading = new Set(words(passage.heading));
-    const score = tokens.reduce((sum, token) => sum + (weights.get(token) || 1) *
-      ((body.has(token) ? 1 : 0) + (title.has(token) ? .25 : 0) + (heading.has(token) ? .6 : 0)), 0);
+    let score = tokens.reduce((sum, token) => sum + (weights.get(token) || 1) *
+      (body.has(token) ? 1 : title.has(token) ? .24 : heading.has(token) ? .1 : 0), 0);
+    if (lower.startsWith('why') && /because|guilt|reason/.test(passage.text.toLowerCase())) score += .65;
+    if (body.size < 8) score *= .75;
     if (score > bestScore) {bestScore = score; best = passage;}
   }
-  if (best && tokens.some(token => words(best.text).includes(token))) {
+  if (best && bestScore > 1.8 && tokens.some(token => words(best.text).includes(token))) {
     return {text: plain(best.text), entry: best.entry};
   }
   return {text:'That is outside my little wiki brain. Try a character name, Nerith, or the Big Bang.'};
@@ -126,7 +128,10 @@ fetch('assets/wiki-data.json').then(response => {
 }).then(data => {
   entries = data.entries;
   for (const entry of entries) {
-    passages.push({entry, text: entry.summary, heading: 'Overview'});
+    passages.push({entry, text: plain(entry.summary), heading: 'Overview'});
+    for (const [label, value] of entry.facts || []) {
+      passages.push({entry, text: plain(`${label}: ${value}`), heading: 'Quick facts'});
+    }
     for (const section of entry.sections || []) {
       for (const text of section.paragraphs || []) passages.push({entry, text, heading: section.heading});
     }
