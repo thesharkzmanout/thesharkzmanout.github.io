@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to HowieOs
+Exec=/usr/bin/python3 /opt/howieos/howie.py welcome
+Icon=/opt/howieos/assets/icons/howie.png
+Categories=Utility;
+Terminal=false

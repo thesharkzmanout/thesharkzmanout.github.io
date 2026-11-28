@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Howie Network Check
+Exec=qterminal -e sh -c "howie-network; echo; echo Press Enter to close; read answer"
+Icon=network-wireless
+Categories=Network;
+Terminal=false

@@ -1,0 +1,5 @@
+#!/bin/sh
+# LMMS supplies the full sequencer, instruments and mixer.
+project="$HOME/Music/Howie Studio"
+mkdir -p "$project"
+exec lmms "$@"

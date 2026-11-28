@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Howie Studio (LMMS)
+Comment=Compose with drums, synthesizers, piano rolls and a mixer
+Exec=howie-studio %f
+Icon=lmms
+Terminal=false
+Categories=AudioVideo;Audio;Midi;Sequencer;
+MimeType=application/x-lmms-project;

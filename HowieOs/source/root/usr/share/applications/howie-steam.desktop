@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Steam + Proton GE
+Comment=Steam with the bundled Proton GE compatibility tool
+Exec=howie-steam %U
+Icon=steam
+Terminal=false
+Categories=Game;

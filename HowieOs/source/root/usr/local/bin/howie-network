@@ -1,0 +1,8 @@
+#!/bin/sh
+printf 'Network devices and active drivers\n'
+lspci -nnk | grep -A3 -Ei 'network controller|ethernet controller'
+nmcli device status
+rfkill list
+if lspci -nd 14e4:4331 | grep -q . && ! test -f /usr/lib/firmware/b43/ucode29_mimo.fw; then
+ printf '\nBCM4331 detected. With Ethernet or USB tethering connected, install its firmware:\n  sudo apt update && sudo apt install firmware-b43-installer\nThen restart the installed system.\n'
+fi

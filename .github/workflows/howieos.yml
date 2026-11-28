@@ -1,0 +1,45 @@
+name: Build HowieOs
+on:
+  push:
+    branches: [howieos-ubuntu]
+    paths: ['HowieOs/source/**', '.github/workflows/howieos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: howieos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Prepare the disposable build runner
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          sudo apt-get update
+          sudo apt-get install -y xorriso squashfs-tools squashfs-tools-ng rsync unzip zip python3 curl qemu-system-x86 ovmf
+          df -h .
+      - name: Download the checksum-pinned Lubuntu foundation
+        run: curl -fL --retry 3 https://cdimage.ubuntu.com/lubuntu/releases/26.04/release/lubuntu-26.04.1-desktop-amd64.iso -o /tmp/lubuntu.iso
+      - name: Build the music and gaming image
+        run: sudo bash HowieOs/source/build.sh /tmp/lubuntu.iso "$PWD/HowieOs-2.0-amd64.iso"
+      - name: Boot and check the image
+        run: sudo python3 HowieOs/source/scripts/smoke.py "$PWD/HowieOs-2.0-amd64.iso"
+      - name: Package the downloads
+        run: |
+          split -b 1900M -d -a 2 --numeric-suffixes=1 HowieOs-2.0-amd64.iso HowieOs-2.0-amd64.iso.part
+          sha256sum HowieOs-2.0-amd64.iso HowieOs-2.0-amd64.iso.part* > SHA256SUMS
+          cp SHA256SUMS HowieOs/source/assembly/
+          cp HowieOs/source/GUIDE.md HowieOs/source/assembly/
+          (cd HowieOs/source/assembly && zip -9 ../../../HowieOs-2.0-assembly-kit.zip ./*)
+          (cd HowieOs && zip -qr ../HowieOs-2.0-source.zip source)
+      - name: Publish the verified build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="howieos-v2.0.0-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" --title 'HowieOs 2.0 • Studio & Gaming' --notes-file HowieOs/source/README.md --target "$GITHUB_SHA" --draft
+          gh release upload "$tag" HowieOs-2.0-amd64.iso.part* HowieOs-2.0-assembly-kit.zip HowieOs-2.0-source.zip SHA256SUMS HowieOs-2.0-amd64.iso.packages.txt HowieOs-2.0-amd64.smoke.log HowieOs-2.0-amd64.smoke.ppm
+          gh release edit "$tag" --draft=false

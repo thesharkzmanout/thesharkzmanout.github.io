@@ -1,0 +1,26 @@
+{
+  "logo": {
+    "type": "file",
+    "source": "/etc/fastfetch/howie.txt",
+    "color": {"1": "cyan"},
+    "padding": {"right": 4}
+  },
+  "modules": [
+    "title",
+    "separator",
+    {"type": "custom", "key": "OS", "format": "HowieOs 2.0 • Nerith Night"},
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "de",
+    "wm",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "break",
+    "colors"
+  ]
+}

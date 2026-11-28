@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Howie Wiki
+Exec=/usr/bin/python3 /opt/howieos/howie.py wiki
+Icon=/opt/howieos/assets/icons/wiki.png
+Terminal=false
+Categories=Education;

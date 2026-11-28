@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Howie AI
+Exec=/usr/bin/python3 /opt/howieos/howie.py chat
+Icon=/opt/howieos/assets/icons/howie.png
+Terminal=false
+Categories=Education;
