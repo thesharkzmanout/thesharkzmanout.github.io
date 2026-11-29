@@ -84,6 +84,7 @@ try:
     until(b'root@')
     run('stty -echo; export SYSTEMD_PAGER=cat PAGER=cat TERM=dumb')
     run('timeout 600 sh -c "until pgrep -x lxqt-panel; do sleep 3; done"', 650)
+    print(run('command -v unsquashfs; unsquashfs -version'))
     print(run('uname -m; systemctl is-active NetworkManager sddm; ip -4 -br addr'))
     print(run('curl -fsS --max-time 20 http://10.0.2.2:35411/check'))
     print(run('dpkg-query -W lmms ardour hydrogen fluid-soundfont-gm wine64 wine32:i386 steam-installer'))

@@ -12,7 +12,7 @@ apt-get install -y --no-install-recommends \
   calf-plugins lsp-plugins-lv2 x42-plugins \
   wine wine64 wine32:i386 winetricks steam-installer \
   libgl1-mesa-dri:amd64 libgl1-mesa-dri:i386 mesa-vulkan-drivers:amd64 mesa-vulkan-drivers:i386 \
-  pipewire-jack fastfetch \
+  pipewire-jack fastfetch squashfs-tools \
   libcalamaresui3.3 libappstreamqt3 libkf6package6
 apt-get clean
 rm -rf /var/lib/apt/lists/*
