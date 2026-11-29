@@ -1,9 +1,9 @@
-Unmodified Ubuntu squashfs-tools 1:4.7.5-1 amd64 repair package.
+Unmodified Ubuntu repair packages for the HowieOs 2.0 amd64 live session.
 
-Upstream: https://archive.ubuntu.com/ubuntu/pool/main/s/squashfs-tools/squashfs-tools_4.7.5-1_amd64.deb
+squashfs-tools 1:4.7.5-1: https://archive.ubuntu.com/ubuntu/pool/main/s/squashfs-tools/
 
-SHA256: 3d4bf31f24105c4cc44da6b69ec130ed1784236059185f6d85bdd592c37a7bca
+Calamares 3.3.14-0ubuntu25.26.04.1: https://archive.ubuntu.com/ubuntu/pool/universe/c/calamares/
 
-Source: https://archive.ubuntu.com/ubuntu/pool/main/s/squashfs-tools/
+Package SHA256 hashes are checked by ../fix.sh against Ubuntu Packages index metadata. Source archives are available at the upstream pool URLs above. Copyright and license information are included in each package under /usr/share/doc/<package>/copyright.
 
-Copyright and license information are included in the package under /usr/share/doc/squashfs-tools/copyright.
+This repair updates the live session, not the published ISO. It does not run the disk installer automatically.
