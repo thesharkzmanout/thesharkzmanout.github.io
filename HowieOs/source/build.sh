@@ -87,7 +87,8 @@ printf '0\n' > minimal.standard.size
 cp -a "$project/root" live
 mkdir -p live/usr/libexec live/var/lib/dpkg
 # The base may contain newer shared libraries after package installation.
-# Keep its copies and package metadata when the original live layer overlaps them.
+# Keep matching executables, installer data, libraries and package metadata
+# whenever the original live layer overlaps the updated base.
 python3 - <<'PYTHON'
 from pathlib import Path
 import shutil
@@ -95,7 +96,7 @@ import subprocess
 paths=subprocess.check_output(['unsquashfs','-l','minimal.standard.live.squashfs'],text=True).splitlines()
 for value in paths:
     relative=value.removeprefix('squashfs-root/')
-    if not relative.startswith(('usr/lib/','var/lib/dpkg/info/')): continue
+    if not relative.startswith(('usr/','var/lib/dpkg/info/')): continue
     source=Path('flat')/relative
     if source.is_file() or source.is_symlink():
         target=Path('live')/relative

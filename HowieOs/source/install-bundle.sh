@@ -13,7 +13,8 @@ apt-get install -y --no-install-recommends \
   wine wine64 wine32:i386 winetricks steam-installer \
   libgl1-mesa-dri:amd64 libgl1-mesa-dri:i386 mesa-vulkan-drivers:amd64 mesa-vulkan-drivers:i386 \
   pipewire-jack fastfetch squashfs-tools \
-  libcalamaresui3.3 libappstreamqt3 libkf6package6
+  calamares calamares-data libcalamares3.3 libcalamaresui3.3 libappstreamqt3 libkf6package6
+apt-get check
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 dpkg-query -W -f='${Package}\t${Version}\n' > /opt/howieos/package-manifest.txt
